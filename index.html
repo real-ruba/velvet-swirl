@@ -83,7 +83,7 @@ section,#cart,#order{height:auto;min-height:100svh;padding:32.05vw 5vw 10.26vw}#
 .two{grid-template-columns:minmax(0,1fr);gap:10.26vw}.ln div{font-size:4.30vw}.cc h2{font-size:11.48vw}input,textarea{font-size:4.51vw}.visit .card{margin-left:0!important}.visit h2{margin-left:0!important;font-size:11.48vw!important}
 }
 @media(max-width:760px),(orientation:portrait) and (max-width:1100px){#wis1{top:16.41vw;width:30vw;height:24vw}#home h1,#home .sub{z-index:17;pointer-events:none}#home h1{top:38.46vw}#home .sub{top:calc(38.46vw + 19svh)}.fl .card{height:min(120.51vw,calc(100svh - 64.10vw))}#snd{font-size:3.28vw!important;padding:1.79vw 2.56vw!important;left:2.05vw!important;bottom:1.54vw!important;opacity:.92}}
-@media(max-width:760px),(orientation:portrait) and (max-width:1100px){html{overflow-x:clip}
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
 .btn{font-size:5vw}nav a{font-size:6.7vw}nav{gap:3.6vw}header .logo{font-size:12vw}#home h1{font-size:min(15.5vw,8svh)}#home .sub{font-size:min(9vw,5svh)}
 .visit p,.visit small,.cc p,.ln div,#done{font-size:4.4vw!important}.visit p.big,.big,#lab{font-size:7vw!important}#snd{font-size:3.6vw!important;padding:2vw 3vw!important}}
 </style>
@@ -205,6 +205,8 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!calm)setInterval(()=>{const a=$('wis1').querySelectorAll('img');a[Math.random()*a.length|0].drop()},1500);
 document.querySelectorAll('img.d,.dc').forEach((e,i)=>{e.classList.add('fx');e.style.animationDelay=-i*.9+'s';if(e.dataset.a!='swirl'){e.style.pointerEvents='auto';e.onpointerenter=e.onclick=()=>calm||e.animate([{scale:1},{scale:1.15},{scale:1}],600)}});
 tr.onpointerdown=tr.onpointermove=null;
+let tx=0,ty=0;tr.style.touchAction='pan-y';tr.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+tr.addEventListener('touchmove',e=>{const x=e.touches[0].clientX,y=e.touches[0].clientY,dx=tx-x;if(Math.abs(dx)>Math.abs(ty-y))scrollBy({top:dx*1.4,behavior:'instant'});tx=x;ty=y},{passive:true});
 const fs=$('flavors'),fw=document.createElement('div');fs.before(fw);fw.append(fs);let ft=0,fm=0;
 function pin(){tr.scrollLeft=Math.max(0,Math.min(fm,scrollY-ft));grp()}
 function fit(){['about','make','cart','order','visit'].forEach(id=>{const e=$(id);e.style.zoom=1;e.style.minHeight='';const H=innerHeight,h=e.scrollHeight;if(!matchMedia('(max-width:760px),(orientation:portrait) and (max-width:1100px)').matches&&h>H+4){const z=Math.max(.55,H/h);e.style.zoom=z;e.style.minHeight=H/z+'px'}});
