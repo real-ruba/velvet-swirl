@@ -72,6 +72,17 @@ section{height:100vh;height:100svh;min-height:0;padding-top:clamp(80px,12svh,150
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#petals{display:none}}
 #home h1{left:3vw;width:40vw;top:16svh;font-size:min(7vw,13svh);line-height:1.08}#home .sub{left:3vw;width:34vw;top:51svh;font-size:min(3.8vw,6.8svh)}.trio{left:36vw;width:52vw}.h-sh{left:31vw}.h-cin{left:37vw}.h-van{left:73vw}
 @media(max-width:760px){#home h1{left:4vw;width:92vw;top:118px;font-size:min(14vw,7.5svh)}#home .sub{left:6vw;width:88vw;top:calc(118px + 19svh);font-size:min(8vw,4.4svh)}.trio{left:0;width:100vw}.h-sh{left:-5vw}.h-cin{left:2vw}.h-van{left:74vw}}
+@media(max-width:760px){
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header{background:#dfe6b6f2;padding:4px 4vw 6px}header .logo{font-size:2.8rem}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:16px;scrollbar-width:none}nav a{font-size:1.75rem;white-space:nowrap}
+section,#cart,#order{height:auto;min-height:100svh;padding:125px 5vw 40px}#home{padding:0}#flavors{height:100svh;min-height:0;padding:125px 0 8px}
+#about{padding-bottom:42vw}#about .story{position:static;font-size:3.6rem;text-align:center}#about p.t{width:100%;margin-top:12px;font-size:1.2rem;line-height:1.65}#about .pill{font-size:1.15rem;margin-top:18px;text-align:center}
+#about [data-a=spoon],#about [data-a=sundae]{display:none}#about [data-a=straw]{width:28vw!important}#about [data-a=sbowl]{width:36vw!important}#about [data-a=sh2]{width:48vw!important}
+.arrows,#flavors .d[data-a=divider]{display:none}.fl{flex-basis:82vw}.fl .card{height:calc(100svh - 250px);padding:4% 6%}.fl .card img.sc{width:min(58%,23svh)}.fl .card p{font-size:min(1.75rem,3.5svh);line-height:1.22}.fl .lab{font-size:1.3rem}.fl .mk{font-size:1.1rem}#bcap{font-size:2rem}
+#make .mk-grid{grid-template-columns:minmax(0,1fr);gap:14px}#make .h3{font-size:1.2rem;margin:10px 0 8px}#make .ch{flex-wrap:wrap;overflow:visible;gap:8px}#make .ch button{font-size:1.4rem;padding:.2em .7em}#make .ch.bs button{font-size:2rem}#stage{max-height:none;min-height:0;width:100%!important}.price{font-size:1.5rem}.acts button{font-size:1.8rem}#make .vc{display:block;font-size:2.6rem}#make>img.d{display:none}
+.two{grid-template-columns:minmax(0,1fr);gap:40px}.ln div{font-size:1.05rem}.cc h2{font-size:2.8rem}input,textarea{font-size:1.1rem}.visit .card{margin-left:0!important}.visit h2{margin-left:0!important;font-size:2.8rem!important}
+}
+@media(max-width:760px){#wis1{top:64px;width:30vw;height:24vw}#home h1,#home .sub{z-index:17;pointer-events:none}#home h1{top:150px}#home .sub{top:calc(150px + 19svh)}.fl .card{height:min(470px,calc(100svh - 250px))}#snd{font-size:.8rem!important;padding:7px 10px!important;left:8px!important;bottom:6px!important;opacity:.92}}
 </style>
 <header><h1 class="logo">Velvet swirl</h1><nav><a href="#home">Home</a><a href="#about">About</a><a href="#flavors">Flavors</a><a href="#make">Order now</a><a href="#visit">Visit us</a><a href="#cart">Cart (<span id="n">0</span>)</a></nav></header>
 
@@ -193,7 +204,7 @@ document.querySelectorAll('img.d,.dc').forEach((e,i)=>{e.classList.add('fx');e.s
 tr.onpointerdown=tr.onpointermove=null;
 const fs=$('flavors'),fw=document.createElement('div');fs.before(fw);fw.append(fs);let ft=0,fm=0;
 function pin(){tr.scrollLeft=Math.max(0,Math.min(fm,scrollY-ft));grp()}
-function fit(){['about','make','cart','order','visit'].forEach(id=>{const e=$(id);e.style.zoom=1;e.style.minHeight='';const H=innerHeight,h=e.scrollHeight;if(h>H+4){const z=Math.max(.55,H/h);e.style.zoom=z;e.style.minHeight=H/z+'px'}});
+function fit(){['about','make','cart','order','visit'].forEach(id=>{const e=$(id);e.style.zoom=1;e.style.minHeight='';const H=innerHeight,h=e.scrollHeight;if(innerWidth>760&&h>H+4){const z=Math.max(.55,H/h);e.style.zoom=z;e.style.minHeight=H/z+'px'}});
 fm=tr.scrollWidth-tr.clientWidth;fw.style.height=fs.offsetHeight+fm+innerHeight*.5+'px';ft=fw.getBoundingClientRect().top+scrollY;pin()}
 addEventListener('scroll',pin,{passive:true});addEventListener('load',fit);document.fonts.ready.then(fit);
 document.querySelectorAll('a[href="#flavors"]').forEach(a=>a.onclick=e=>{e.preventDefault();scrollTo({top:ft})});
@@ -202,4 +213,24 @@ const hop=()=>{if(!calm)m.animate([{rotate:'0deg',scale:1,translate:'0 0'},{rota
 m.onpointerenter=hop;m.onclick=()=>{hop();const r=m.getBoundingClientRect();if(!calm)for(let i=0;i<14;i++){const p=new Image();p.src=A['pt'+i%4];p.style.cssText=`position:fixed;left:${r.x+r.width/2}px;top:${r.y+r.height*.25}px;width:26px;z-index:60;pointer-events:none`;document.body.append(p);p.animate([{},{translate:`${(Math.random()-.5)*300}px ${Math.random()*260-150}px`,rotate:'400deg',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>p.remove()}
 setTimeout(()=>{S.b=base[id];ui();draw();$('make').scrollIntoView()},800)};m.onkeydown=e=>{if(e.key=='Enter')m.click()}});
 onresize=fit;show();ui();addr();par();Promise.all(imgs).then(()=>{draw();grp()});
+</script>
+<button id="snd" type="button" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;border:0;border-radius:30px;background:#f98ba3;color:#111;padding:10px 16px;font:1rem RoxboroughCF-Regular,Marcellus,serif;box-shadow:0 3px 8px #0003;cursor:pointer">♪ Music on</button>
+<script>
+(()=>{let c,mg,on=1,step=0,last=0;const btn=document.getElementById('snd');
+function tone(f,t,d,v,type,out,to,att=.01){const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out||c.destination);o.start(t);o.stop(t+d)}
+function bar(){if(!on||c.state!='running')return;const t=c.currentTime+.05,ch=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]][step++%4],m=[523,587,659,784,880];ch.forEach(f=>tone(f,t,4.8,.028,'sine',mg,0,1.4));for(let i=0;i<3;i++)tone(m[Math.random()*5|0],t+.4+i*1.25,1.6,.025,'triangle',mg)}
+const fx={scoop(t){const n=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),a=n.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/a.length);const s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=n;q.type='bandpass';q.frequency.setValueAtTime(600,t);q.frequency.linearRampToValueAtTime(1800,t+.25);g.gain.value=.3;s.connect(q).connect(g).connect(c.destination);s.start(t);tone(330,t+.2,.22,.3,'sine',0,110)},
+sprinkle(t){for(let i=0;i<9;i++)tone(2200+Math.random()*2200,t+i*.035,.07,.05,'triangle')},
+bloom(t){[1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.09,.9,.07))},
+tap(t){tone(520,t,.12,.15,'sine',0,780)},
+cart(t){tone(784,t,.3,.14);tone(1175,t+.12,.6,.14)}};
+function init(){if(!c){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;c=new AC;mg=c.createGain();mg.gain.value=on;mg.connect(c.destination);c.onstatechange=()=>{if(c.state=='running'&&!step)bar()};setInterval(bar,4000)}if(c.state!='running')c.resume()}
+const play=n=>{if(!c)return;if(c.state=='running')fx[n](c.currentTime+.01);else c.resume().then(()=>fx[n](c.currentTime+.01))};
+const bloom=()=>{if(Date.now()-last>300){last=Date.now();play('bloom')}};
+['pointerup','keydown'].forEach(e=>addEventListener(e,init,true));
+addEventListener('click',e=>{init();const q=s=>e.target.closest(s);if(q('#flv button,.mk'))play('scoop');else if(q('#tops button'))play('sprinkle');else if(q('#bases button'))play('tap');else if(q('.acts button'))play('cart');else if(q('.strand img,.trio img'))bloom()},true);
+document.querySelectorAll('#wis1 .strand img').forEach(p=>p.addEventListener('pointerenter',()=>{if(c&&c.state=='running')bloom()}));
+new MutationObserver(m=>{if(m.some(x=>x.addedNodes.length))play('scoop')}).observe(document.getElementById('sl'),{childList:true});
+btn.onclick=()=>{on=on?0:1;init();if(mg)mg.gain.value=on;btn.textContent=on?'♪ Music on':'♪ Music off';btn.setAttribute('aria-pressed',!on);if(on&&c)setTimeout(bar,100)};
+document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():c.resume()})})();
 </script></html>
